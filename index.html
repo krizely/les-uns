@@ -36,6 +36,12 @@ nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
 nav a{flex:none;text-decoration:none;padding:12px 11px;font-size:15px;border-radius:6px;color:var(--mute)}
 nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
 nav a.cta{background:var(--ink);color:var(--bg);margin-left:6px}
+body:not(.member) .mo{display:none!important}body.member .po{display:none!important}
+.acc{font:600 14px Archivo,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;margin-left:6px;flex:none}
+body.member .acc{border-color:var(--line);color:var(--mute)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:20;padding:16px}.ov[hidden]{display:none}.ov .box{max-width:460px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.post.locked{cursor:pointer;opacity:.75}.post.locked .ph{background:repeating-linear-gradient(45deg,var(--sky),var(--sky) 8px,var(--bg) 8px,var(--bg) 16px)}
+.lockic{display:inline-block;font-size:12px;border:1px solid var(--ink);border-radius:99px;padding:1px 9px;margin-right:6px}
 .todo{display:inline-block;font-size:12px;font-weight:500;border:1px dashed currentColor;border-radius:4px;padding:0 6px;color:var(--mute);white-space:nowrap;vertical-align:middle}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;gap:8px}
 .btn.ghost{background:transparent;color:var(--ink)}
@@ -73,7 +79,7 @@ nav a.cta{background:var(--ink);color:var(--bg);margin-left:6px}
 .box{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:20px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
-.post{cursor:pointer;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0}
+.post{cursor:pointer;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-start}
 .post .ph,.prod .ph{aspect-ratio:3/2;background:var(--sky);border:1px dashed var(--r2);border-radius:8px;display:grid;place-items:center;color:var(--mute);font-size:13px;margin-bottom:12px}
 .post:hover h3{text-decoration:underline}
 .post .m{font-size:13px;color:var(--mute)}
@@ -91,11 +97,11 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 </style>
 </head>
 <body>
-<div class="preview">Aperçu de travail · les éléments marqués <span style="border:1px dashed;padding:0 5px;border-radius:4px">à compléter</span> attendent vos infos · les dates et articles sont des exemples</div>
+<div class="preview">Aperçu de travail · les éléments marqués <span style="border:1px dashed;padding:0 5px;border-radius:4px">à compléter</span> attendent vos infos · les dates et articles sont des exemples · <span class="po">vue publique</span><span class="mo">vue membre</span> (connexion simulée)</div>
 <header><div class="hd">
   <a class="brand" href="#accueil"><img class="logo" src="logo.svg" alt="Logo LES UNS"><span class="bt"><b>LES UNS</b><small><strong>U</strong>nion <strong>N</strong>ature <strong>S</strong>port · L'Union</small></span></a>
   <nav id="nav">
-    <a href="#accueil">Accueil</a><a href="#activites">Activités</a><a href="#calendrier">Calendrier</a><a href="#blog">Blog</a><a href="#boutique">Boutique</a><a href="#nutripure">Nutripure</a><a href="#adhesion" class="cta">Adhérer</a>
+    <a href="#accueil">Accueil</a><a href="#activites">Activités</a><a href="#calendrier" class="mo">Calendrier</a><a href="#blog">Blog</a><a href="#boutique" class="mo">Boutique</a><a href="#nutripure" class="mo">Nutripure</a><a href="#adhesion" class="cta po">Adhérer</a><button class="acc" id="acc">Espace membres</button>
   </nav>
 </div></header>
 
@@ -110,7 +116,7 @@ footer{border-top:1px solid var(--line);margin-top:24px}
       <h1>Club de trail et de sport outdoor à L'Union</h1>
       <p class="lead">LES UNS, c'est l'Union Nature Sport : des entraînements pour préparer vos trails, et autour, du vélo, du yoga, du renfo, de la montagne et des courses entre membres.</p>
     </div>
-    <div class="row"><a class="btn" href="#adhesion">Adhérer au club</a><a class="btn ghost" href="#calendrier">Voir le calendrier</a></div>
+    <div class="row"><a class="btn po" href="#adhesion">Adhérer au club</a><a class="btn ghost po" href="#activites">Découvrir les activités</a><a class="btn mo" href="#calendrier">Voir le calendrier</a><a class="btn ghost mo" href="#blog">Lire le blog</a></div>
   </div></div>
   </div>
   <div class="band"><div class="wrap">
@@ -118,7 +124,8 @@ footer{border-top:1px solid var(--line);margin-top:24px}
     <div class="grid" id="actHome"></div>
   </div></div>
   <div class="band"><div class="wrap two">
-    <div><div class="sec-h"><h2>Prochainement</h2><a href="#calendrier">Calendrier complet</a></div><div id="nextEv"></div></div>
+    <div class="mo"><div class="sec-h"><h2>Prochainement</h2><a href="#calendrier">Calendrier complet</a></div><div id="nextEv"></div></div>
+    <div class="po"><h2>Rejoindre le club</h2><p>Le calendrier des entraînements et des sorties, la boutique du club et les commandes groupées Nutripure sont réservés aux adhérents.</p><div class="row"><a class="btn" href="#adhesion">Adhérer au club</a><button class="btn ghost" data-login>J'ai déjà un compte</button></div></div>
     <div><div class="sec-h"><h2>Du côté du blog</h2><a href="#blog">Tous les récits</a></div><div id="lastPosts"></div></div>
   </div></div>
 </section>
@@ -190,7 +197,18 @@ footer{border-top:1px solid var(--line);margin-top:24px}
     <p class="small">Une question avant de vous lancer ? Venez essayer un entraînement : <span class="todo">conditions à compléter</span></p>
   </div>
 </div></div></section>
+<section class="view" id="v-prive"><div class="band"><div class="wrap"><div class="box" style="max-width:620px">
+  <span class="lockic">Réservé aux membres</span>
+  <h2 style="margin-top:12px">Cette page est réservée aux adhérents</h2>
+  <p>Le calendrier, la boutique et les commandes groupées Nutripure sont accessibles une fois connecté à l'espace membres.</p>
+  <div class="row"><button class="btn" data-login>Se connecter</button><a class="btn ghost" href="#adhesion">Adhérer au club</a></div>
+</div></div></div></section>
 </main>
+<div class="ov" id="login" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="lgT">
+  <h2 id="lgT">Espace membres</h2>
+  <p>Sur le vrai site, les adhérents se connecteront ici avec leur compte. Dans cette maquette, la connexion est simulée : un clic suffit pour voir le site comme un membre.</p>
+  <div class="row"><button class="btn" id="asMember">Voir le site en tant que membre</button><button class="btn ghost" id="lgClose">Annuler</button></div>
+</div></div>
 
 <footer><div class="band"><div class="wrap ft">
   <div style="display:flex;gap:14px;align-items:center"><img src="logo.svg" alt="" width="84" height="84"><div><b>LES UNS</b><br><span class="small"><strong>U</strong>nion <strong>N</strong>ature <strong>S</strong>port<br>L'Union (Haute-Garonne)</span></div></div>
@@ -244,26 +262,37 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ics]');i
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='les-uns-'+e[0]+'.ics';a.click();document.getElementById('icsMsg').textContent='Fichier .ics créé. (Dans cet aperçu le téléchargement peut être bloqué ; il fonctionnera sur le vrai site.)'}catch(_){}});
 
 const POSTS=[
- ["Sortie longue à Pech David sous le givre","13 décembre 2026","Récit de sortie","Départ à la frontale, sol gelé et lever de soleil sur la Garonne : récit de notre sortie longue du dimanche, avec la trace pour ceux qui veulent la refaire."],
- ["Notre premier gravel dans les coteaux","12 décembre 2026","Vélo","Quarante kilomètres de chemins blancs entre L'Union et le Lauragais, une crevaison et beaucoup de cafés : le compte rendu de la sortie."],
- ["Préparer son premier trail : les conseils du club","2 décembre 2026","Conseils","Volume, dénivelé, matériel, nutrition : ce que l'on retient après plusieurs saisons de préparation ensemble."]];
+ ["Sortie longue à Pech David sous le givre","13 décembre 2026","Récit de sortie","Départ à la frontale, sol gelé et lever de soleil sur la Garonne : récit de notre sortie longue du dimanche, avec la trace pour ceux qui veulent la refaire.",0],
+ ["Notre premier gravel dans les coteaux","12 décembre 2026","Vélo","Quarante kilomètres de chemins blancs entre L'Union et le Lauragais, une crevaison et beaucoup de cafés : le compte rendu de la sortie.",0],
+ ["Préparer son premier trail : les conseils du club","2 décembre 2026","Conseils","Volume, dénivelé, matériel, nutrition : ce que l'on retient après plusieurs saisons de préparation ensemble.",1]];
+let member=false;try{member=localStorage.getItem('lesuns-membre')==='1'}catch(_){}
+const canRead=p=>member||p[4]===1;
 let open=-1;
 const blog=()=>{const B=document.getElementById('blogBox');
  if(open>=0){const p=POSTS[open];B.innerHTML=`<article class="full"><button class="btn ghost" id="back">Retour aux récits</button><p class="small" style="margin-top:24px">${p[1]} · ${p[2]} · exemple</p><h1>${p[0]}</h1><div class="post"><div class="ph">Photo de l'article</div></div><p>${p[3]}</p><p class="small">Le texte complet de l'article viendra ici. Les membres pourront écrire leurs récits depuis une interface simple, sans toucher au code.</p></article>`;return}
- B.innerHTML=`<h1>Blog des membres</h1><p class="lead">Récits de sorties, de courses et conseils, écrits par les membres. Articles d'exemple.</p><div class="posts" style="margin-top:24px">${POSTS.map((p,i)=>`<button class="post" data-p="${i}"><div class="ph">Photo</div><div class="m">${p[1]} · ${p[2]}</div><h3>${p[0]}</h3><p style="margin:0" class="small">${p[3].slice(0,110)}…</p></button>`).join('')}</div>`};
-document.getElementById('lastPosts').innerHTML=POSTS.slice(0,2).map((p,i)=>`<div class="ev" style="grid-template-columns:minmax(0,1fr)"><div><div class="small">${p[1]}</div><h3 style="margin:2px 0"><a href="#blog" data-p="${i}">${p[0]}</a></h3></div></div>`).join('');
-document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(t){open=+t.dataset.p;blog();if(location.hash!=='#blog')location.hash='blog';scrollTo(0,0)}if(ev.target.id==='back'){open=-1;blog()}});
+ B.innerHTML=`<h1>Blog</h1><p class="lead">Récits de sorties, de courses et conseils, écrits par les membres. ${member?'Les articles marqués « Public » sont visibles par tous, les autres seulement par les membres.':'Certains articles sont publics ; les autres sont réservés aux membres.'} Articles d'exemple.</p><div class="posts" style="margin-top:24px">${POSTS.map((p,i)=>canRead(p)?`<button class="post" data-p="${i}"><div class="ph">Photo</div><div class="m">${member&&p[4]?'<span class="tag">Public</span>':''}${p[1]} · ${p[2]}</div><h3>${p[0]}</h3><p style="margin:0" class="small">${p[3].slice(0,110)}…</p></button>`:`<button class="post locked" data-login><div class="ph">Réservé aux membres</div><div class="m"><span class="lockic">Membres</span>${p[1]}</div><h3>${p[0]}</h3><p style="margin:0" class="small">Connectez-vous pour lire ce récit.</p></button>`).join('')}</div>`};
+const lastPosts=()=>{document.getElementById('lastPosts').innerHTML=POSTS.map((p,i)=>[p,i]).filter(([p])=>canRead(p)).slice(0,2).map(([p,i])=>`<div class="ev" style="grid-template-columns:minmax(0,1fr)"><div><div class="small">${p[1]}</div><h3 style="margin:2px 0"><a href="#blog" data-p="${i}">${p[0]}</a></h3></div></div>`).join('')+(member?'':'<p class="small">D\'autres récits sont réservés aux membres.</p>')};
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(t&&canRead(POSTS[+t.dataset.p])){open=+t.dataset.p;blog();if(location.hash!=='#blog')location.hash='blog';scrollTo(0,0)}if(ev.target.id==='back'){open=-1;blog()}});
 blog();
 
 const SHOP=[["T-shirt technique du club","Coupes homme et femme, du XS au XXL"],["Sweat à capuche","Coton bio, du XS au XXL"],["Tour de cou","Taille unique"],["Casquette de running","Taille réglable"]];
 document.getElementById('shop').innerHTML=SHOP.map(s=>`<div class="prod"><div class="ph">Photo produit</div><h3 style="margin-bottom:2px">${s[0]}</h3><p class="small" style="margin:0 0 10px">${s[1]} · prix <span class="todo">à compléter</span></p><a class="btn ghost" href="#boutique">Commander sur HelloAsso</a></div>`).join('')+'<p class="small" style="grid-column:1/-1">Produits proposés à titre d\'exemple, à ajuster selon ce que le club commandera. Liens HelloAsso <span class="todo">à compléter</span></p>';
 
-const V=['accueil','activites','calendrier','blog','boutique','nutripure','adhesion'];
-const route=()=>{const h=location.hash.slice(1);const v=V.includes(h)?h:'accueil';
+const V=['accueil','activites','calendrier','blog','boutique','nutripure','adhesion','prive'];const GATED=['calendrier','boutique','nutripure'];
+const route=()=>{const h=location.hash.slice(1);let v=V.includes(h)&&h!=='prive'?h:'accueil';const nv=v;if(GATED.includes(v)&&!member)v='prive';
  V.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
- document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+nv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v!=='blog'&&open>=0){open=-1;blog()}scrollTo(0,0)};
-addEventListener('hashchange',route);route();
+const LG=document.getElementById('login'),acc=document.getElementById('acc');
+const setMember=m=>{member=m;try{localStorage.setItem('lesuns-membre',m?'1':'0')}catch(_){}
+ document.body.classList.toggle('member',m);acc.textContent=m?'Déconnexion':'Espace membres';open=-1;blog();lastPosts();route()};
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-login]')){LG.hidden=false;document.getElementById('asMember').focus()}});
+acc.addEventListener('click',()=>{if(member)setMember(false);else{LG.hidden=false;document.getElementById('asMember').focus()}});
+document.getElementById('asMember').addEventListener('click',()=>{LG.hidden=true;setMember(true)});
+document.getElementById('lgClose').addEventListener('click',()=>{LG.hidden=true});
+LG.addEventListener('click',ev=>{if(ev.target===LG)LG.hidden=true});
+addEventListener('keydown',ev=>{if(ev.key==='Escape')LG.hidden=true});
+addEventListener('hashchange',route);setMember(member);
 }
 </script>
 </body>
