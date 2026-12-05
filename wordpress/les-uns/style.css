@@ -15,6 +15,7 @@ Text Domain: les-uns
 /* En-tête collant */
 .lesuns-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--wp--preset--color--fond) 92%,transparent);backdrop-filter:blur(8px)}
 body.admin-bar .lesuns-header{top:32px}
+.lesuns-header,.lesuns-hero{padding-left:max(5vw,16px)!important;padding-right:max(5vw,16px)!important}
 @media (max-width:782px){body.admin-bar .lesuns-header{top:46px}}
 
 /* Marque : LES UNS centré sur l'axe du logo */
@@ -35,8 +36,8 @@ body.admin-bar .lesuns-header{top:32px}
 }
 
 /* Cartes d'activités : grille à filets */
-.lesuns-grid{gap:1px!important;background:var(--wp--preset--color--filet);border:1px solid var(--wp--preset--color--filet)}
-.lesuns-grid>*{background:var(--wp--preset--color--fond);padding:22px;margin:0!important}
+.lesuns-grid{gap:1px!important;padding:1px}
+.lesuns-grid>*{background:var(--wp--preset--color--fond);padding:22px;margin:0!important;box-shadow:0 0 0 1px var(--wp--preset--color--filet)}
 
 /* Contenu réservé aux membres */
 .lesuns-verrou{border:1px solid var(--wp--preset--color--filet);background:var(--wp--preset--color--blanc);border-radius:10px;padding:24px;margin:24px 0}
@@ -59,3 +60,6 @@ body.admin-bar .lesuns-header{top:32px}
 .lesuns-prochainement .d{font-weight:800;font-size:28px;line-height:1}
 .lesuns-prochainement .d small{display:block;font-size:13px;font-weight:500;color:var(--wp--preset--color--gris);margin-top:4px}
 .lesuns-prochainement .m{color:var(--wp--preset--color--gris);font-size:14px}
+
+/* Calendrier (The Events Calendar) aux couleurs du club */
+:root{--tec-color-accent-primary:#141414;--tec-color-accent-primary-hover:#5d5d58;--tec-color-accent-primary-active:#5d5d58;--tec-color-button-primary:#141414;--tec-color-button-primary-hover:#5d5d58;--tec-color-link-accent:#141414;--tec-font-family-sans-serif:Archivo,system-ui,sans-serif}

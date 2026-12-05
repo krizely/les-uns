@@ -234,7 +234,7 @@ add_shortcode(
 		foreach ( $events as $e ) {
 			$debut = tribe_get_start_date( $e, false, 'U' );
 			$lieu  = function_exists( 'tribe_get_venue' ) ? tribe_get_venue( $e ) : '';
-			$out  .= '<li><div class="d">' . esc_html( wp_date( 'j', $debut ) ) . '<small>' . esc_html( wp_date( 'D M', $debut ) ) . '</small></div><div>'
+			$out  .= '<li><div class="d">' . esc_html( wp_date( 'j', $debut ) ) . '<small>' . esc_html( mb_strtolower( wp_date( 'D M', $debut ) ) ) . '</small></div><div>'
 				. '<strong><a href="' . esc_url( get_permalink( $e ) ) . '">' . esc_html( get_the_title( $e ) ) . '</a></strong>'
 				. '<div class="m">' . esc_html( tribe_get_start_date( $e, false, 'G\hi' ) . ' – ' . tribe_get_end_date( $e, false, 'G\hi' ) ) . ( $lieu ? ' · ' . esc_html( $lieu ) : '' ) . '</div></div></li>';
 		}
