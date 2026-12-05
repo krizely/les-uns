@@ -27,8 +27,10 @@ p{max-width:68ch}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo{width:56px;height:56px;flex:none;display:block}
-.brand b{display:block;font-size:20px;letter-spacing:.02em}.brand small{color:var(--mute);font-size:13px}
+.logo{width:64px;height:64px;flex:none;display:block}
+.bt{position:relative;height:64px;display:flex;align-items:center}.bt b{line-height:1}.bt small{position:absolute;left:0;top:calc(50% + 14px);white-space:nowrap;line-height:1.2}
+.brand small strong,.ft strong{color:var(--ink);font-weight:800}
+.brand b{display:block;font-size:24px;letter-spacing:.02em}.brand small{color:var(--mute);font-size:13px}
 nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
 nav a{flex:none;text-decoration:none;padding:12px 11px;font-size:15px;border-radius:6px;color:var(--mute)}
 nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
@@ -90,7 +92,7 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 <body>
 <div class="preview">Aperçu de travail · les éléments marqués <span style="border:1px dashed;padding:0 5px;border-radius:4px">à compléter</span> attendent vos infos · les dates et articles sont des exemples</div>
 <header><div class="hd">
-  <a class="brand" href="#accueil"><img class="logo" src="logo.svg" alt="Logo LES UNS"><span><b>LES UNS</b><small>Union Nature Sport · L'Union</small></span></a>
+  <a class="brand" href="#accueil"><img class="logo" src="logo.svg" alt="Logo LES UNS"><span class="bt"><b>LES UNS</b><small><strong>U</strong>nion <strong>N</strong>ature <strong>S</strong>port · L'Union</small></span></a>
   <nav id="nav">
     <a href="#accueil">Accueil</a><a href="#activites">Activités</a><a href="#calendrier">Calendrier</a><a href="#blog">Blog</a><a href="#boutique">Boutique</a><a href="#nutripure">Nutripure</a><a href="#adhesion" class="cta">Adhérer</a>
   </nav>
@@ -190,7 +192,7 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 </main>
 
 <footer><div class="band"><div class="wrap ft">
-  <div style="display:flex;gap:14px;align-items:center"><img src="logo.svg" alt="" width="84" height="84"><div><b>LES UNS</b><br><span class="small">Union Nature Sport<br>L'Union (Haute-Garonne)</span></div></div>
+  <div style="display:flex;gap:14px;align-items:center"><img src="logo.svg" alt="" width="84" height="84"><div><b>LES UNS</b><br><span class="small"><strong>U</strong>nion <strong>N</strong>ature <strong>S</strong>port<br>L'Union (Haute-Garonne)</span></div></div>
   <div><b>Suivre le club</b><ul><li><a href="#accueil">Instagram</a> <span class="todo">à compléter</span></li><li><a href="#accueil">Strava</a> <span class="todo">à compléter</span></li><li><a href="#accueil">Facebook</a> <span class="todo">à compléter</span></li></ul></div>
   <div><b>Contact</b><ul><li>E-mail : <span class="todo">à compléter</span></li><li><a href="#adhesion">Adhérer</a></li></ul></div>
 </div></div></footer>
