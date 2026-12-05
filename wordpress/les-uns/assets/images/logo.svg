@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Logo LES UNS : tête de loup devant les montagnes et la forêt">
+  <defs><clipPath id="in"><circle cx="100" cy="100" r="86"/></clipPath></defs>
+  <circle cx="100" cy="100" r="98" fill="#111"/>
+  <circle cx="100" cy="100" r="86" fill="#fff"/>
+  <g clip-path="url(#in)">
+    <path fill="#111" d="M0 128 L32 88 L48 102 L76 60 L98 90 L124 48 L152 98 L168 82 L200 124 L200 200 L0 200Z"/>
+    <path fill="#fff" d="M76 60 L86 75 L80 72 L75 78 L70 71 L67 74Z M124 48 L135 66 L128 62 L123 69 L118 62 L114 65Z M32 88 L39 97 L33 95 L29 99Z M168 82 L176 92 L170 90 L165 95Z"/>
+    <rect x="0" y="128" width="200" height="44" fill="#fff"/>
+    <path fill="#111" d="M-14 172 L-6 142 L2 172Z M-1 172 L7 150 L15 172Z M12 172 L20 136 L28 172Z M25 172 L33 146 L41 172Z M38 172 L46 142 L54 172Z M51 172 L59 150 L67 172Z M64 172 L72 136 L80 172Z M77 172 L85 146 L93 172Z M90 172 L98 142 L106 172Z M103 172 L111 150 L119 172Z M116 172 L124 136 L132 172Z M129 172 L137 146 L145 172Z M142 172 L150 142 L158 172Z M155 172 L163 150 L171 172Z M168 172 L176 136 L184 172Z M181 172 L189 146 L197 172Z M194 172 L202 142 L210 172Z"/>
+    <rect x="0" y="171" width="200" height="40" fill="#111"/>
+    <path fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" d="M70 54 L87 84 L100 80 L113 84 L130 54 L136 94 L150 110 L138 117 L141 130 L118 142 L100 168 L82 142 L59 130 L62 117 L50 110 L64 94Z"/>
+    <path fill="#fff" d="M73 65 L82 84 L69 90Z M127 65 L118 84 L131 90Z M100 90 L107 120 L100 150 L93 120Z M77 108 L93 111 L84 116Z M123 108 L107 111 L116 116Z M66 124 L84 131 L71 129Z M134 124 L116 131 L129 129Z"/>
+    <path fill="#111" d="M94 143 L106 143 L100 152Z"/>
+  </g>
+</svg>

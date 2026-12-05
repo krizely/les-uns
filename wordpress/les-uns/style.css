@@ -1,0 +1,61 @@
+/*
+Theme Name: LES UNS
+Theme URI: https://github.com/krizely/les-uns
+Author: Club LES UNS (Union Nature Sport)
+Description: Thème du club de trail et sport outdoor LES UNS, à L'Union. Minimaliste, fond clair, texte noir.
+Requires at least: 6.6
+Tested up to: 6.9
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: les-uns
+*/
+
+/* En-tête collant */
+.lesuns-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--wp--preset--color--fond) 92%,transparent);backdrop-filter:blur(8px)}
+body.admin-bar .lesuns-header{top:32px}
+@media (max-width:782px){body.admin-bar .lesuns-header{top:46px}}
+
+/* Marque : LES UNS centré sur l'axe du logo */
+.lesuns-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.lesuns-brand img{width:64px;height:64px;display:block}
+.lesuns-brand .bt{position:relative;height:64px;display:flex;align-items:center}
+.lesuns-brand b{font-size:24px;font-weight:800;letter-spacing:.02em;line-height:1}
+.lesuns-brand small{position:absolute;left:0;top:calc(50% + 14px);white-space:nowrap;font-size:13px;color:var(--wp--preset--color--gris);line-height:1.2}
+.lesuns-brand small strong{color:var(--wp--preset--color--encre);font-weight:800}
+
+/* Bandeau photo avec texte par-dessus */
+.lesuns-hero{position:relative}
+.lesuns-hero .wp-block-cover__background{background:linear-gradient(90deg,color-mix(in srgb,var(--wp--preset--color--fond) 88%,transparent) 0%,color-mix(in srgb,var(--wp--preset--color--fond) 70%,transparent) 38%,transparent 62%)!important;opacity:1!important}
+.lesuns-hero .wp-block-cover__inner-container{color:var(--wp--preset--color--encre)}
+.lesuns-credit{position:absolute;right:10px;bottom:8px;margin:0;font-size:11px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);z-index:2}
+@media (max-width:760px){
+  .lesuns-hero .wp-block-cover__background{background:color-mix(in srgb,var(--wp--preset--color--fond) 80%,transparent)!important}
+}
+
+/* Cartes d'activités : grille à filets */
+.lesuns-grid{gap:1px!important;background:var(--wp--preset--color--filet);border:1px solid var(--wp--preset--color--filet)}
+.lesuns-grid>*{background:var(--wp--preset--color--fond);padding:22px;margin:0!important}
+
+/* Contenu réservé aux membres */
+.lesuns-verrou{border:1px solid var(--wp--preset--color--filet);background:var(--wp--preset--color--blanc);border-radius:10px;padding:24px;margin:24px 0}
+.lesuns-pastille{display:inline-block;font-size:12px;border:1px solid currentColor;border-radius:99px;padding:1px 9px}
+
+/* Mentions « à compléter » */
+.a-completer{display:inline-block;font-size:12px;border:1px dashed currentColor;border-radius:4px;padding:0 6px;color:var(--wp--preset--color--gris);white-space:nowrap}
+
+/* Badge sur les récits réservés dans les listes */
+.wp-block-post.lesuns-reserve .wp-block-post-title::before{content:"Membres";display:inline-block;vertical-align:middle;font-size:12px;font-weight:500;border:1px solid currentColor;border-radius:99px;padding:0 8px;margin-right:8px}
+.wp-block-post-featured-image:empty{display:none}
+
+/* Lien Espace membres / Déconnexion */
+.lesuns-acces a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--wp--preset--color--encre);border-radius:8px;font-weight:600;font-size:.875rem;text-decoration:none}
+.logged-in .lesuns-acces a{border-color:var(--wp--preset--color--filet);color:var(--wp--preset--color--gris)}
+
+/* Liste « Prochainement » */
+.lesuns-prochainement{list-style:none;padding:0;margin:0}
+.lesuns-prochainement li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--wp--preset--color--filet)}
+.lesuns-prochainement .d{font-weight:800;font-size:28px;line-height:1}
+.lesuns-prochainement .d small{display:block;font-size:13px;font-weight:500;color:var(--wp--preset--color--gris);margin-top:4px}
+.lesuns-prochainement .m{color:var(--wp--preset--color--gris);font-size:14px}

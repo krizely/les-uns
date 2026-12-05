@@ -1,0 +1,75 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "LES UNS – site du club",
+    "author": "Club LES UNS",
+    "description": "Thème LES UNS, extension LES UNS – Club, The Events Calendar et contenu d'exemple."
+  },
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "setSiteLanguage",
+      "language": "fr_FR"
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "LES UNS",
+        "blogdescription": "Union Nature Sport · L'Union",
+        "timezone_string": "Europe/Paris",
+        "permalink_structure": "/%postname%/",
+        "date_format": "j F Y",
+        "time_format": "G\\hi"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/krizely/les-uns",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress/les-uns"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "les-uns"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "the-events-calendar"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/krizely/les-uns",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress/les-uns-club"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "les-uns-club"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire '/wordpress/wp-load.php';\nlesuns_installer();\n// Compte membre de test.\nif ( ! username_exists( 'membre' ) ) {\n\twp_insert_user( array( 'user_login' => 'membre', 'user_pass' => 'membre', 'role' => 'subscriber', 'display_name' => 'Membre test', 'user_email' => 'membre@example.com' ) );\n}\n// Récits d'exemple.\n$recits = array(\n\tarray( 'Préparer son premier trail : les conseils du club', 'Volume, dénivelé, matériel, nutrition : ce que l\\'on retient après plusieurs saisons de préparation ensemble. (Article d\\'exemple, public.)', 'public', '-3 days' ),\n\tarray( 'Notre premier gravel dans les coteaux', 'Quarante kilomètres de chemins blancs entre L\\'Union et le Lauragais, une crevaison et beaucoup de cafés : le compte rendu de la sortie. (Article d\\'exemple, réservé aux membres.)', 'membres', '-2 days' ),\n\tarray( 'Sortie longue à Pech David sous le givre', 'Départ à la frontale, sol gelé et lever de soleil sur la Garonne : récit de notre sortie longue du dimanche. (Article d\\'exemple, réservé aux membres.)', 'membres', '-1 day' ),\n);\nforeach ( $recits as $r ) {\n\tif ( get_page_by_title( $r[0], OBJECT, 'post' ) ) { continue; }\n\t$id = wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => $r[0], 'post_date' => wp_date( 'Y-m-d H:i:s', strtotime( $r[3] ) ), 'post_content' => \"<!-- wp:paragraph -->\\n<p>\" . esc_html( $r[1] ) . \"</p>\\n<!-- /wp:paragraph -->\" ) );\n\tupdate_post_meta( $id, '_lesuns_visibilite', $r[2] );\n}\nwp_delete_post( 1, true ); // « Bonjour tout le monde ! »\nwp_delete_post( 2, true ); // Page d'exemple.\n// Activités d'exemple dans le calendrier.\nif ( function_exists( 'tribe_create_event' ) ) {\n\t$acts = array(\n\t\tarray( 'Entraînement trail : fractionné', 'next tuesday', 19, 0, 20, 30 ),\n\t\tarray( 'Renfo et PPG', 'next thursday', 19, 0, 20, 0 ),\n\t\tarray( 'Sortie gravel dans les coteaux', 'next saturday', 9, 0, 12, 0 ),\n\t\tarray( 'Sortie longue trail', 'next sunday', 8, 30, 11, 0 ),\n\t\tarray( 'Séance de yoga', 'next wednesday', 18, 30, 19, 30 ),\n\t\tarray( 'Rando-course dans les Pyrénées', '+3 weeks saturday', 7, 0, 18, 0 ),\n\t);\n\tforeach ( $acts as $a ) {\n\t\t$jour = wp_date( 'Y-m-d', strtotime( $a[1] ) );\n\t\ttry {\n\t\t\ttribe_create_event( array(\n\t\t\t\t'post_title'       => $a[0],\n\t\t\t\t'post_content'     => 'Activité d\\'exemple. Lieu et détails à compléter.',\n\t\t\t\t'post_status'      => 'publish',\n\t\t\t\t'EventStartDate'   => $jour,\n\t\t\t\t'EventEndDate'     => $jour,\n\t\t\t\t'EventStartHour'   => sprintf( '%02d', $a[2] ),\n\t\t\t\t'EventStartMinute' => sprintf( '%02d', $a[3] ),\n\t\t\t\t'EventEndHour'     => sprintf( '%02d', $a[4] ),\n\t\t\t\t'EventEndMinute'   => sprintf( '%02d', $a[5] ),\n\t\t\t\t'EventTimezone'    => 'Europe/Paris',\n\t\t\t) );\n\t\t} catch ( Throwable $t ) {}\n\t}\n}\nflush_rewrite_rules();\n"
+    },
+    {
+      "step": "login"
+    }
+  ]
+}
