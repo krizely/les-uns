@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<title>LES UNS – Union Nature Sport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobre, sportif, chaleureux ; un club entre amis, pas une marque.
+   IDEA: la ligne de crête des Pyrénées vue depuis L'Union, comme un profil de course.
+   PICTURE: panorama en lignes de crêtes superposées (emplacement de la future photo).
+   COLOUR and TYPE: fond clair, encre presque noire, gris de crêtes ; Archivo.
+   LAYOUT: en-tête logo + menu, vues par page, pied de page réseaux. */
+:root{color-scheme:light;--bg:light-dark(#f7f7f4,#121212);--ink:light-dark(#141414,#ececea);--mute:light-dark(#5d5d58,#a3a39e);--line:light-dark(#dcdcd5,#2e2e2c);--card:light-dark(#ffffff,#1a1a1a);--r1:light-dark(#c9cbc6,#3a3c3b);--r2:light-dark(#9fa39d,#2c2e2d);--r3:light-dark(#6c706b,#222423);--sky:light-dark(#eef0ec,#171817)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;font-weight:700}
+p{max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.preview{background:var(--ink);color:var(--bg);font-size:13px;padding:8px max(5vw,16px);text-align:center}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{width:56px;height:56px;flex:none;display:block}
+.brand b{display:block;font-size:20px;letter-spacing:.02em}.brand small{color:var(--mute);font-size:13px}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:12px 11px;font-size:15px;border-radius:6px;color:var(--mute)}
+nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+nav a.cta{background:var(--ink);color:var(--bg);margin-left:6px}
+.todo{display:inline-block;font-size:12px;font-weight:500;border:1px dashed currentColor;border-radius:4px;padding:0 6px;color:var(--mute);white-space:nowrap;vertical-align:middle}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--mute);outline-offset:2px}
+.view{display:none}.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}}
+.hero{position:relative;background:var(--sky);border-bottom:1px solid var(--line)}
+.pano{display:block;width:100%;height:auto;min-height:340px;aspect-ratio:2200/509;object-fit:cover;object-position:50% 100%}
+.over{position:absolute;inset:0;display:flex;align-items:flex-start;padding:clamp(20px,3vw,44px) max(5vw,16px);background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 88%,transparent) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 38%,transparent 62%)}
+.over .wrap{width:100%}
+.over .intro{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0;gap:14px}
+.over h1{font-size:clamp(28px,3.2vw,44px);margin:0}.over .intro .lead{font-size:17px;color:var(--ink);margin:0}
+@media(max-width:760px){.pano{min-height:0;aspect-ratio:auto;height:190px;object-position:50% 85%}.over{position:static;background:none;padding:24px max(5vw,16px)}.pano-note{bottom:auto;top:168px}}
+.pano-note{position:absolute;right:10px;bottom:8px;font-size:11px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.intro .lead{font-size:18px;color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid>*{background:var(--bg);padding:22px}
+.grid .k{font-size:13px;color:var(--mute)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h a{font-size:15px}
+.ev{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:18px;padding:18px 0;border-top:1px solid var(--line);align-items:start}
+.ev .d{font-weight:800;font-size:28px;line-height:1}.ev .d small{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:4px}
+.ev .m{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-right:6px;color:var(--mute)}
+.add{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.add a,.add button{font:500 13px Archivo,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:0 10px;min-height:36px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.add a:hover,.add button:hover{border-color:var(--ink)}
+.month{font-size:14px;text-transform:capitalize;color:var(--mute);margin:28px 0 0;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.chips button{font:500 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.box{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.post{cursor:pointer;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0}
+.post .ph,.prod .ph{aspect-ratio:3/2;background:var(--sky);border:1px dashed var(--r2);border-radius:8px;display:grid;place-items:center;color:var(--mute);font-size:13px;margin-bottom:12px}
+.post:hover h3{text-decoration:underline}
+.post .m{font-size:13px;color:var(--mute)}
+article.full{max-width:720px}
+.prod .ph{aspect-ratio:1}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:14px 0 14px 52px;position:relative;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:800}
+footer{border-top:1px solid var(--line);margin-top:24px}
+.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;font-size:15px}
+.ft ul{list-style:none;padding:0;margin:0}.ft li{padding:4px 0}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:800px){.intro,.two{grid-template-columns:minmax(0,1fr)}nav{margin-left:0;width:100%}}
+@media(max-width:600px){.ev{grid-template-columns:64px minmax(0,1fr)}.ev .d{font-size:22px}.add{grid-column:1/-1;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="preview">Aperçu de travail · les éléments marqués <span style="border:1px dashed;padding:0 5px;border-radius:4px">à compléter</span> attendent vos infos · les dates et articles sont des exemples</div>
+<header><div class="hd">
+  <a class="brand" href="#accueil"><img class="logo" src="logo.svg" alt="Logo LES UNS"><span><b>LES UNS</b><small>Union Nature Sport · L'Union</small></span></a>
+  <nav id="nav">
+    <a href="#accueil">Accueil</a><a href="#activites">Activités</a><a href="#calendrier">Calendrier</a><a href="#blog">Blog</a><a href="#boutique">Boutique</a><a href="#nutripure">Nutripure</a><a href="#adhesion" class="cta">Adhérer</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- ACCUEIL -->
+<section class="view" id="v-accueil">
+  <div class="hero">
+    <img class="pano" src="pano.jpg" alt="Les Pyrénées enneigées vues depuis les coteaux de Balma, près de L'Union">
+    <span class="pano-note">Photo : Frédéric Neupont / Wikimedia Commons</span>
+    <div class="over"><div class="wrap intro">
+    <div>
+      <h1>Club de trail et de sport outdoor à L'Union</h1>
+      <p class="lead">LES UNS, c'est l'Union Nature Sport : des entraînements pour préparer vos trails, et autour, du vélo, du yoga, du renfo, de la montagne et des courses entre membres.</p>
+    </div>
+    <div class="row"><a class="btn" href="#adhesion">Adhérer au club</a><a class="btn ghost" href="#calendrier">Voir le calendrier</a></div>
+  </div></div>
+  </div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><h2>Nos activités</h2><a href="#activites">Tout voir</a></div>
+    <div class="grid" id="actHome"></div>
+  </div></div>
+  <div class="band"><div class="wrap two">
+    <div><div class="sec-h"><h2>Prochainement</h2><a href="#calendrier">Calendrier complet</a></div><div id="nextEv"></div></div>
+    <div><div class="sec-h"><h2>Du côté du blog</h2><a href="#blog">Tous les récits</a></div><div id="lastPosts"></div></div>
+  </div></div>
+</section>
+
+<!-- ACTIVITÉS -->
+<section class="view" id="v-activites"><div class="band"><div class="wrap">
+  <h1>Activités</h1>
+  <p class="lead">Le cœur du club, c'est la préparation aux courses de trail. Autour, plusieurs activités pour varier, progresser et partager. Horaires et lieux : <span class="todo">à compléter</span></p>
+  <div class="grid" id="actAll" style="margin-top:24px"></div>
+</div></div></section>
+
+<!-- CALENDRIER -->
+<section class="view" id="v-calendrier"><div class="band"><div class="wrap">
+  <h1>Calendrier</h1>
+  <div class="box" style="margin:16px 0 24px">
+    <h3>Ajouter tout le calendrier du club à votre agenda</h3>
+    <p class="small" style="margin-top:0">Abonnez-vous une fois : les nouvelles sorties apparaîtront toutes seules dans votre agenda.</p>
+    <div class="add" style="justify-content:flex-start"><a href="#calendrier">Google Agenda</a><a href="#calendrier">Outlook</a><a href="#calendrier">Apple / iCal</a><span class="todo">liens à compléter</span></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="small">Dates d'exemple. Chaque séance peut aussi s'ajouter seule à votre agenda.</p>
+  <div id="calList"></div>
+  <p class="small" id="icsMsg" aria-live="polite"></p>
+</div></div></section>
+
+<!-- BLOG -->
+<section class="view" id="v-blog"><div class="band"><div class="wrap" id="blogBox"></div></div></section>
+
+<!-- BOUTIQUE -->
+<section class="view" id="v-boutique"><div class="band"><div class="wrap">
+  <h1>Boutique du club</h1>
+  <p class="lead">Vêtements aux couleurs des UNS, réservés aux membres. Les commandes et le paiement se font sur HelloAsso ; la livraison se fait au club.</p>
+  <div class="posts" id="shop" style="margin-top:24px"></div>
+</div></div></section>
+
+<!-- NUTRIPURE -->
+<section class="view" id="v-nutripure"><div class="band"><div class="wrap two">
+  <div>
+    <h1>Commande groupée Nutripure</h1>
+    <p class="lead">Plusieurs fois par an, le club regroupe les commandes de nutrition sportive Nutripure pour profiter de meilleures conditions et livrer tout le monde en une fois.</p>
+    <ol class="steps">
+      <li><b>Le club ouvre une commande</b><br><span class="small">Annonce ici et sur les réseaux, avec une date limite.</span></li>
+      <li><b>Vous remplissez le formulaire</b><br><span class="small">Produits, quantités, paiement en ligne.</span></li>
+      <li><b>Le club passe la commande</b><br><span class="small">Une seule commande groupée à la date limite.</span></li>
+      <li><b>Vous récupérez vos produits</b><br><span class="small">À un entraînement, la semaine de la livraison.</span></li>
+    </ol>
+  </div>
+  <div class="box" style="align-self:start">
+    <span class="tag">Exemple</span>
+    <h2 style="margin-top:10px">Commande d'hiver</h2>
+    <p>Ouverte jusqu'au <b style="white-space:nowrap">dimanche 10 janvier 2027</b>. Remise club : <span class="todo">à compléter</span></p>
+    <div class="row"><a class="btn" href="#nutripure">Passer ma commande</a><span class="todo">lien formulaire à compléter</span></div>
+    <p class="small">Prochaine récupération : <span class="todo">à compléter</span></p>
+  </div>
+</div></div></section>
+
+<!-- ADHÉSION -->
+<section class="view" id="v-adhesion"><div class="band"><div class="wrap two">
+  <div>
+    <h1>Adhérer aux UNS</h1>
+    <p class="lead">L'inscription et le paiement de la cotisation se font en ligne sur HelloAsso, en quelques minutes.</p>
+    <h3>L'adhésion donne accès à</h3>
+    <ul><li>tous les entraînements trail encadrés</li><li>les sorties vélo VTT et gravel</li><li>le yoga, le renfo et la PPG</li><li>les sorties rando-course en montagne et le week-end montagne</li><li>les courses club, la boutique et les commandes groupées</li></ul>
+  </div>
+  <div class="box" style="align-self:start">
+    <h2>Saison 2026–2027</h2>
+    <p>Cotisation : <span class="todo">à compléter</span><br>Documents demandés (certificat médical ou questionnaire de santé) : <span class="todo">à compléter</span></p>
+    <div class="row"><a class="btn" href="#adhesion">S'inscrire sur HelloAsso</a><span class="todo">lien à compléter</span></div>
+    <p class="small">Une question avant de vous lancer ? Venez essayer un entraînement : <span class="todo">conditions à compléter</span></p>
+  </div>
+</div></div></section>
+</main>
+
+<footer><div class="band"><div class="wrap ft">
+  <div style="display:flex;gap:14px;align-items:center"><img src="logo.svg" alt="" width="84" height="84"><div><b>LES UNS</b><br><span class="small">Union Nature Sport<br>L'Union (Haute-Garonne)</span></div></div>
+  <div><b>Suivre le club</b><ul><li><a href="#accueil">Instagram</a> <span class="todo">à compléter</span></li><li><a href="#accueil">Strava</a> <span class="todo">à compléter</span></li><li><a href="#accueil">Facebook</a> <span class="todo">à compléter</span></li></ul></div>
+  <div><b>Contact</b><ul><li>E-mail : <span class="todo">à compléter</span></li><li><a href="#adhesion">Adhérer</a></li></ul></div>
+</div></div></footer>
+
+<script>
+{
+const ACT=[
+ ["Trail","Préparation trail","Entraînements encadrés pour préparer vos courses : fractionné, côtes, sorties longues, plans adaptés à votre objectif."],
+ ["Vélo","Sorties VTT et gravel","Sorties en groupe dans les coteaux et chemins autour de L'Union, plusieurs niveaux."],
+ ["Yoga","Yoga","Souplesse, respiration et récupération, pour durer dans la saison."],
+ ["Renfo","Renforcement musculaire et PPG","Préparation physique générale : gainage, proprioception, prévention des blessures."],
+ ["Montagne","Rando-course en montagne","Sorties à la journée dans les Pyrénées, entre randonnée rapide et trail."],
+ ["Courses","Courses club","Quelques courses entre membres dans l'année, pour le plaisir de se retrouver sur une ligne de départ."],
+ ["Week-end","Week-end montagne","Un week-end par an tous ensemble en montagne : itinéraires, refuge, convivialité."]];
+const actCard=a=>`<div><div class="k">${a[0]}</div><h3>${a[1]}</h3><p style="margin:0">${a[2]}</p></div>`;
+document.getElementById('actHome').innerHTML=ACT.slice(0,4).map(actCard).join('');
+document.getElementById('actAll').innerHTML=ACT.map(actCard).join('');
+
+const EV=[
+ ["2026-12-08","19:00","20:30","Entraînement trail : fractionné","Trail","L'Union, lieu à préciser"],
+ ["2026-12-10","19:00","20:00","Renfo et PPG","Renfo","L'Union, lieu à préciser"],
+ ["2026-12-12","09:00","12:00","Sortie gravel dans les coteaux","Vélo","Départ L'Union"],
+ ["2026-12-13","08:30","11:00","Sortie longue trail","Trail","Pech David, Toulouse"],
+ ["2026-12-16","18:30","19:30","Séance de yoga","Yoga","L'Union, lieu à préciser"],
+ ["2026-12-20","09:30","12:00","Course club de Noël","Courses","Lieu à préciser"],
+ ["2027-01-09","07:00","18:00","Rando-course dans les Pyrénées","Montagne","Pyrénées, covoiturage depuis L'Union"],
+ ["2027-01-23","08:00","18:00","Week-end montagne (1er jour)","Week-end","Pyrénées, lieu à préciser"]];
+const d=s=>{const[y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};
+const enc=encodeURIComponent, flat=(s,t)=>s.replaceAll('-','')+'T'+t.replace(':','')+'00';
+const gLink=e=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc('LES UNS · '+e[3])}&dates=${flat(e[0],e[1])}/${flat(e[0],e[2])}&ctz=Europe/Paris&location=${enc(e[5])}`;
+const oLink=e=>`https://outlook.live.com/calendar/0/deeplink/compose?subject=${enc('LES UNS · '+e[3])}&startdt=${e[0]}T${e[1]}:00&enddt=${e[0]}T${e[2]}:00&location=${enc(e[5])}`;
+const evRow=(e,i)=>{const x=d(e[0]);return `<div class="ev"><div class="d">${x.getDate()}<small>${x.toLocaleDateString('fr-FR',{weekday:'short',month:'short'})}</small></div>
+<div><h3 style="margin:0 0 4px">${e[3]}</h3><div class="m"><span class="tag">${e[4]}</span><span style="white-space:nowrap">${e[1]} – ${e[2]}</span> · ${e[5]}</div></div>
+<div class="add"><a href="${gLink(e)}" target="_blank" rel="noopener">Google</a><a href="${oLink(e)}" target="_blank" rel="noopener">Outlook</a><button data-ics="${i}">iCal (.ics)</button></div></div>`};
+document.getElementById('nextEv').innerHTML=EV.slice(0,3).map(evRow).join('');
+let filt='Tout';
+const types=['Tout',...new Set(EV.map(e=>e[4]))];
+const chips=document.getElementById('chips');
+const drawCal=()=>{
+ chips.innerHTML=types.map(t=>`<button aria-pressed="${t===filt}" data-t="${t}">${t}</button>`).join('');
+ let html='',cur='';
+ EV.forEach((e,i)=>{if(filt!=='Tout'&&e[4]!==filt)return;const mo=d(e[0]).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});if(mo!==cur){cur=mo;html+=`<p class="month">${mo}</p>`}html+=evRow(e,i)});
+ document.getElementById('calList').innerHTML=html||'<p>Aucune activité de ce type pour le moment.</p>'};
+chips.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){filt=b.dataset.t;drawCal()}});
+drawCal();
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ics]');if(!b)return;const e=EV[+b.dataset.ics];
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LES UNS//FR','BEGIN:VEVENT','UID:'+e[0]+'-'+b.dataset.ics+'@lesuns','DTSTAMP:20261205T000000Z','DTSTART;TZID=Europe/Paris:'+flat(e[0],e[1]),'DTEND;TZID=Europe/Paris:'+flat(e[0],e[2]),'SUMMARY:LES UNS · '+e[3],'LOCATION:'+e[5],'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='les-uns-'+e[0]+'.ics';a.click();document.getElementById('icsMsg').textContent='Fichier .ics créé. (Dans cet aperçu le téléchargement peut être bloqué ; il fonctionnera sur le vrai site.)'}catch(_){}});
+
+const POSTS=[
+ ["Sortie longue à Pech David sous le givre","13 décembre 2026","Récit de sortie","Départ à la frontale, sol gelé et lever de soleil sur la Garonne : récit de notre sortie longue du dimanche, avec la trace pour ceux qui veulent la refaire."],
+ ["Notre premier gravel dans les coteaux","12 décembre 2026","Vélo","Quarante kilomètres de chemins blancs entre L'Union et le Lauragais, une crevaison et beaucoup de cafés : le compte rendu de la sortie."],
+ ["Préparer son premier trail : les conseils du club","2 décembre 2026","Conseils","Volume, dénivelé, matériel, nutrition : ce que l'on retient après plusieurs saisons de préparation ensemble."]];
+let open=-1;
+const blog=()=>{const B=document.getElementById('blogBox');
+ if(open>=0){const p=POSTS[open];B.innerHTML=`<article class="full"><button class="btn ghost" id="back">Retour aux récits</button><p class="small" style="margin-top:24px">${p[1]} · ${p[2]} · exemple</p><h1>${p[0]}</h1><div class="post"><div class="ph">Photo de l'article</div></div><p>${p[3]}</p><p class="small">Le texte complet de l'article viendra ici. Les membres pourront écrire leurs récits depuis une interface simple, sans toucher au code.</p></article>`;return}
+ B.innerHTML=`<h1>Blog des membres</h1><p class="lead">Récits de sorties, de courses et conseils, écrits par les membres. Articles d'exemple.</p><div class="posts" style="margin-top:24px">${POSTS.map((p,i)=>`<button class="post" data-p="${i}"><div class="ph">Photo</div><div class="m">${p[1]} · ${p[2]}</div><h3>${p[0]}</h3><p style="margin:0" class="small">${p[3].slice(0,110)}…</p></button>`).join('')}</div>`};
+document.getElementById('lastPosts').innerHTML=POSTS.slice(0,2).map((p,i)=>`<div class="ev" style="grid-template-columns:minmax(0,1fr)"><div><div class="small">${p[1]}</div><h3 style="margin:2px 0"><a href="#blog" data-p="${i}">${p[0]}</a></h3></div></div>`).join('');
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(t){open=+t.dataset.p;blog();if(location.hash!=='#blog')location.hash='blog';scrollTo(0,0)}if(ev.target.id==='back'){open=-1;blog()}});
+blog();
+
+const SHOP=[["T-shirt technique du club","Coupes homme et femme, du XS au XXL"],["Sweat à capuche","Coton bio, du XS au XXL"],["Tour de cou","Taille unique"],["Casquette de running","Taille réglable"]];
+document.getElementById('shop').innerHTML=SHOP.map(s=>`<div class="prod"><div class="ph">Photo produit</div><h3 style="margin-bottom:2px">${s[0]}</h3><p class="small" style="margin:0 0 10px">${s[1]} · prix <span class="todo">à compléter</span></p><a class="btn ghost" href="#boutique">Commander sur HelloAsso</a></div>`).join('')+'<p class="small" style="grid-column:1/-1">Produits proposés à titre d\'exemple, à ajuster selon ce que le club commandera. Liens HelloAsso <span class="todo">à compléter</span></p>';
+
+const V=['accueil','activites','calendrier','blog','boutique','nutripure','adhesion'];
+const route=()=>{const h=location.hash.slice(1);const v=V.includes(h)?h:'accueil';
+ V.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v!=='blog'&&open>=0){open=-1;blog()}scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
