@@ -35,12 +35,14 @@ body.admin-bar .lesuns-header{top:32px}
 .lesuns-hero .wp-block-cover__background{background:linear-gradient(90deg,color-mix(in srgb,var(--wp--preset--color--fond) 88%,transparent) 0%,color-mix(in srgb,var(--wp--preset--color--fond) 70%,transparent) 38%,transparent 62%)!important;opacity:1!important}
 .lesuns-hero .wp-block-cover__inner-container{color:var(--wp--preset--color--encre)}
 .lesuns-credit{position:absolute;right:10px;bottom:8px;margin:0;font-size:11px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);z-index:2}
-/* Mobile : la photo en bandeau en haut, le texte en dessous (comme la maquette). */
+/* Mobile : texte par-dessus la photo, voile clair en haut, montagnes visibles en bas. */
 @media (max-width:760px){
-  .lesuns-hero{min-height:0!important;padding-top:214px!important;background:var(--wp--preset--color--fond)}
-  .lesuns-hero .wp-block-cover__image-background{height:190px!important;bottom:auto!important;object-position:50% 85%!important}
-  .lesuns-hero .wp-block-cover__background{display:none!important}
+  .lesuns-hero{min-height:740px!important;padding-top:28px!important}
+  .lesuns-hero .wp-block-cover__image-background{object-position:50% 100%!important}
+  .lesuns-hero .wp-block-cover__background{background:linear-gradient(180deg,color-mix(in srgb,var(--wp--preset--color--fond) 90%,transparent) 0%,color-mix(in srgb,var(--wp--preset--color--fond) 78%,transparent) 50%,transparent 74%)!important}
+  .lesuns-hero h1{font-size:2rem!important}
 }
+
 
 /* Cartes d'activités : grille à filets */
 .lesuns-grid{gap:1px!important;padding:1px}
