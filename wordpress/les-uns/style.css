@@ -37,9 +37,9 @@ body.admin-bar .lesuns-header{top:32px}
 .lesuns-credit{position:absolute;right:10px;bottom:8px;margin:0;font-size:11px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);z-index:2}
 /* Mobile : texte par-dessus la photo, voile clair en haut, montagnes visibles en bas. */
 @media (max-width:760px){
-  .lesuns-hero{min-height:740px!important;padding-top:28px!important}
+  .lesuns-hero{min-height:0!important;padding-top:28px!important;padding-bottom:28px!important}
   .lesuns-hero .wp-block-cover__image-background{object-position:50% 100%!important}
-  .lesuns-hero .wp-block-cover__background{background:linear-gradient(180deg,color-mix(in srgb,var(--wp--preset--color--fond) 90%,transparent) 0%,color-mix(in srgb,var(--wp--preset--color--fond) 78%,transparent) 50%,transparent 74%)!important}
+  .lesuns-hero .wp-block-cover__background{background:linear-gradient(180deg,color-mix(in srgb,var(--wp--preset--color--fond) 82%,transparent) 0%,color-mix(in srgb,var(--wp--preset--color--fond) 62%,transparent) 55%,color-mix(in srgb,var(--wp--preset--color--fond) 40%,transparent) 100%)!important}
   .lesuns-hero h1{font-size:2rem!important}
 }
 
